@@ -302,6 +302,7 @@ st.markdown(
         .stApp {{
             background: linear-gradient(180deg, #eef2f9 0%, #f8fafc 45%, #f1f5f9 100%);
             color: #0f172a;
+            font-size: 16px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }}
         [data-testid="stHeader"] {{ background: transparent; }}
@@ -317,7 +318,7 @@ st.markdown(
             border: 1px solid #e2e8f0;
             border-left: 5px solid {accent_color};
             border-radius: 16px;
-            padding: 16px 24px;
+            padding: 18px 26px;
             margin-bottom: 14px;
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
             display: flex;
@@ -328,48 +329,69 @@ st.markdown(
         }}
         .brand-wrap {{ display: flex; align-items: center; gap: 14px; }}
         .brand-icon {{
-            width: 48px; height: 48px; border-radius: 14px;
+            width: 54px; height: 54px; border-radius: 14px;
             background: linear-gradient(135deg, {accent_color} 0%, #0f172a 140%);
             color: #ffffff; display: flex; align-items: center; justify-content: center;
-            font-size: 1.45rem;
+            font-size: 1.65rem;
         }}
-        .brand-title {{ font-size: 1.28rem; font-weight: 800; color: #0f172a; margin: 0; }}
-        .brand-sub {{ font-size: 0.82rem; color: #64748b; margin: 2px 0 0 0; }}
-        .badge-row {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+        .brand-title {{ font-size: 1.55rem; font-weight: 800; color: #0f172a; margin: 0; }}
+        .brand-sub {{ font-size: 0.98rem; color: #64748b; margin: 3px 0 0 0; }}
+        .badge-row {{ display: flex; flex-wrap: wrap; gap: 10px; }}
         .badge-pill {{
-            padding: 6px 14px; border-radius: 9999px;
-            font-size: 0.78rem; font-weight: 600;
+            padding: 8px 16px; border-radius: 9999px;
+            font-size: 0.9rem; font-weight: 600;
         }}
         .badge-green {{ background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }}
         .badge-accent {{ background: {accent_soft}; border: 1px solid {accent_color}44; color: {accent_color}; }}
         .kpi-card {{
             background: #ffffff; border: 1px solid #e2e8f0;
             border-top: 4px solid var(--kpi-color, {accent_color});
-            border-radius: 16px; padding: 18px 20px;
+            border-radius: 16px; padding: 20px 22px;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
             margin-bottom: 14px;
         }}
         .kpi-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }}
-        .kpi-label {{ font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748b; }}
+        .kpi-label {{ font-size: 0.84rem; font-weight: 700; text-transform: uppercase; color: #64748b; }}
         .kpi-icon-box {{
-            width: 34px; height: 34px; border-radius: 10px;
+            width: 38px; height: 38px; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem;
             background: var(--kpi-bg, #f1f5f9);
         }}
-        .kpi-value {{ font-size: 1.85rem; font-weight: 800; color: #0f172a; line-height: 1.15; margin-bottom: 4px; }}
-        .kpi-sub {{ font-size: 0.8rem; color: #64748b; }}
+        .kpi-value {{ font-size: 2.25rem; font-weight: 800; color: #0f172a; line-height: 1.15; margin-bottom: 6px; }}
+        .kpi-sub {{ font-size: 0.95rem; color: #64748b; }}
         div[data-testid="stVerticalBlockBorderWrapper"] {{
             background: #ffffff; border: 1px solid #e2e8f0 !important;
             border-radius: 16px !important;
         }}
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stCheckbox"] label p {{
+            font-size: 0.98rem !important;
+            font-weight: 600 !important;
+            color: #1e293b !important;
+        }}
+        [data-testid="stCaptionContainer"] p {{
+            font-size: 0.92rem !important;
+        }}
+        .stTextInput input,
+        div[data-baseweb="select"] > div {{
+            font-size: 1rem !important;
+        }}
+        button[data-baseweb="tab"] {{
+            font-size: 1.02rem !important;
+            font-weight: 600 !important;
+        }}
         div.stButton > button {{
             background-color: {accent_color}; color: #ffffff; border: none;
-            border-radius: 10px; font-weight: 600; padding: 0.48rem 1rem;
+            border-radius: 10px; font-weight: 600; font-size: 1rem; padding: 0.56rem 1.1rem;
         }}
-        .mini-stat-bar {{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }}
+        .mini-stat-bar {{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }}
         .mini-stat {{
             background: #f8fafc; border: 1px solid #e2e8f0;
-            border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; color: #334155;
+            border-radius: 10px; padding: 9px 16px; font-size: 0.96rem; color: #334155;
+        }}
+        [data-testid="stDataFrame"] {{
+            font-size: 0.98rem !important;
         }}
     </style>
     """,
@@ -576,7 +598,7 @@ with st.container(border=True):
             unsafe_allow_html=True,
         )
         point_colors = ["#f59e0b" if i == peak_idx else accent_color for i in range(len(forecast_df))]
-        point_sizes = [13 if (i == peak_idx or i == 0) else 7 for i in range(len(forecast_df))]
+        point_sizes = [14 if (i == peak_idx or i == 0) else 8 for i in range(len(forecast_df))]
         fig = go.Figure()
         fig.add_trace(
             go.Scatter(
@@ -584,7 +606,7 @@ with st.container(border=True):
                 y=forecast_df["pred"],
                 mode="lines+markers",
                 name=veh_name,
-                line=dict(color=accent_color, width=3.2, shape="spline"),
+                line=dict(color=accent_color, width=3.5, shape="spline"),
                 fill="tozeroy",
                 fillcolor=accent_soft,
                 marker=dict(size=point_sizes, color=point_colors, line=dict(color="#ffffff", width=2)),
@@ -595,22 +617,24 @@ with st.container(border=True):
             template="plotly_white",
             paper_bgcolor="#ffffff",
             plot_bgcolor="#ffffff",
-            xaxis=dict(gridcolor="#f1f5f9", tickangle=-30, tickfont=dict(color="#475569", size=11)),
+            font=dict(size=13, color="#334155"),
+            hoverlabel=dict(font_size=14),
+            xaxis=dict(gridcolor="#f1f5f9", tickangle=-30, tickfont=dict(color="#334155", size=13)),
             yaxis=dict(
                 gridcolor="#e2e8f0",
                 rangemode="tozero",
-                tickfont=dict(color="#475569", size=11),
-                title=dict(text="Lượt thuê dự báo", font=dict(color="#334155", size=12)),
+                tickfont=dict(color="#334155", size=13),
+                title=dict(text="Lượt thuê dự báo", font=dict(color="#0f172a", size=14)),
             ),
             hovermode="x unified",
-            height=430,
-            margin=dict(l=16, r=16, t=16, b=16),
+            height=480,
+            margin=dict(l=18, r=18, t=18, b=18),
             showlegend=False,
         )
         st.plotly_chart(fig, use_container_width=True)
 
     with tab_table:
-        st.markdown(f"**Bảng dự báo chi tiết 24 khung giờ — {veh_name}**")
+        st.markdown(f"<p style='font-size:1.08rem;font-weight:700;margin:0 0 10px 0;'>Bảng dự báo chi tiết 24 khung giờ — {veh_name}</p>", unsafe_allow_html=True)
         table_df = forecast_df[["time_label", "pred"]].copy()
         table_df.columns = ["Khung giờ", "Lượt thuê dự báo"]
 
@@ -631,7 +655,7 @@ with st.container(border=True):
             table_df,
             use_container_width=True,
             hide_index=True,
-            height=460,
+            height=480,
             column_config={
                 "Khung giờ": st.column_config.TextColumn(width="small"),
                 "Lượt thuê dự báo": st.column_config.NumberColumn(format="%d lượt", width="small"),
