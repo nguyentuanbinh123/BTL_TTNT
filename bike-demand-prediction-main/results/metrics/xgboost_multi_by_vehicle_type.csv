@@ -1,0 +1,4 @@
+vehicle_type,rows,test_rmse,test_mae
+bike,2570,17.4244,12.5508
+car,2572,27.2676,20.4435
+e-scooter,2572,52.6162,38.0098

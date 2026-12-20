@@ -1,0 +1,14 @@
+models/random_forest.pkl
+.venv/
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+``
+data/external/munich/*.parquet
+
+app/app.py.bak
+
+.venv/
+__pycache__/
+app/app.py.bak
+data/external/munich/*.parquet

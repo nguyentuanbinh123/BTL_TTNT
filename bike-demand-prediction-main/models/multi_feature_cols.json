@@ -1,0 +1,23 @@
+{
+  "feature_cols": [
+    "vehicle_type",
+    "hr",
+    "hour",
+    "day_of_week",
+    "month",
+    "year",
+    "is_weekend",
+    "rush_hour",
+    "cnt_lag_1",
+    "cnt_lag_2",
+    "cnt_lag_3",
+    "cnt_lag_24",
+    "cnt_lag_168",
+    "cnt_roll_mean_24"
+  ],
+  "vehicle_types": [
+    "bike",
+    "car",
+    "e-scooter"
+  ]
+}
